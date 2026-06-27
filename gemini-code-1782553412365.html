@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Tương Tác Tiếng Anh 9 - Global Success - Exercise 8</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A8A5E6;
+            --accent: #00CEC9;
+            --correct: #2ECC71;
+            --wrong: #FF7675;
+            --bg-card: #FFFFFF;
+            --text-main: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6C5CE7, #00CEC9, #FFEAA7);
+            background-size: 300% 300%;
+            animation: fluidBg 12s ease infinite;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        @keyframes fluidBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .teacher-badge {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border: 2px solid var(--primary);
+        }
+
+        .instruction-box {
+            background: #FFF9E6;
+            border-left: 6px solid #F1C40F;
+            padding: 15px 20px;
+            margin: 0 auto 30px auto;
+            border-radius: 12px;
+            max-width: 900px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .instruction-box h4 {
+            color: #D35400;
+            margin-bottom: 6px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-bottom: 120px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border: 3px solid #FFF;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.15);
+        }
+
+        .q-header {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-block {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .opt-button {
+            background: #F8F9FA;
+            border: 2px solid #E2E8F0;
+            border-bottom: 4px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .opt-button:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #F1F0FF;
+        }
+
+        .opt-button:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .opt-button.correct {
+            background-color: #E8F8F5 !important;
+            border-color: var(--correct) !important;
+            border-bottom-color: #27AE60 !important;
+            color: #1E8449 !important;
+        }
+
+        .opt-button.wrong {
+            background-color: #FDEDEC !important;
+            border-color: var(--wrong) !important;
+            border-bottom-color: #E74C3C !important;
+            color: #922B21 !important;
+        }
+
+        .exp-box {
+            margin-top: 20px;
+            background: #F4F6F7;
+            border-radius: 14px;
+            padding: 18px;
+            border-left: 5px solid var(--accent);
+            display: none;
+            animation: reveal 0.4s ease-out;
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-box h5 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .exp-item {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .exp-label {
+            font-weight: 700;
+            color: #566573;
+        }
+
+        .shake { animation: shakeEffect 0.4s ease; }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .footer-action {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: #FF7675;
+            color: white;
+            border: none;
+            border-bottom: 5px solid #E74C3C;
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.1s ease;
+        }
+
+        .submit-btn:active {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .modal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-bg.show { opacity: 1; pointer-events: auto; }
+
+        .modal-body {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+            border: 5px solid var(--primary);
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-bg.show .modal-body { transform: scale(1); }
+
+        .score-num {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .modal-comment {
+            font-size: 1.1rem;
+            color: #566573;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-bottom: 4px solid #00B5B5;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="teacher-badge">Giáo viên hướng dẫn: Ms Lê Hằng English</div>
+    </header>
+
+    <div class="instruction-box">
+        <h4>📝 HƯỚNG DẪN CỦA CÔ HẰNG:</h4>
+        <p>Exercise 8 tập trung sâu vào cấu trúc câu so sánh kép lũy tiến (The more..., the more...) và hệ thống Cụm động từ (Phrasal Verbs) cốt lõi của chương trình Lớp 9. Hãy suy luận thật kỹ cấu trúc ngữ pháp trước khi click chọn nhé!</p>
+    </div>
+
+    <div class="container" id="quiz-wrapper"></div>
+
+    <div class="footer-action">
+        <button class="submit-btn" onclick="evaluateTotalQuiz()">NỘP BÀI KIỂM TRA</button>
+    </div>
+
+    <div class="modal-bg" id="score-modal">
+        <div class="modal-body">
+            <h2>📊 KẾT QUẢ TOÀN BÀI LÀM 📊</h2>
+            <div class="score-num" id="score-text">0/0</div>
+            <div class="modal-comment" id="score-comment">Đang xử lý kết quả...</div>
+            <button class="restart-btn" onclick="resetQuizState()">Làm lại từ đầu</button>
+        </div>
+    </div>
+
+    <script>
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function emitBeep(status) {
+            if (audioContext.state === 'suspended') audioContext.resume();
+            const osc = audioContext.createOscillator();
+            const volume = audioContext.createGain();
+            osc.connect(volume); volume.connect(audioContext.destination);
+
+            if (status === 'right') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioContext.currentTime);
+                osc.frequency.setValueAtTime(800, audioContext.currentTime + 0.08);
+                volume.gain.setValueAtTime(0.1, audioContext.currentTime);
+                osc.start(); osc.stop(audioContext.currentTime + 0.25);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioContext.currentTime);
+                volume.gain.setValueAtTime(0.12, audioContext.currentTime);
+                osc.start(); osc.stop(audioContext.currentTime + 0.3);
+            }
+        }
+
+        const questionsData = [
+    {
+        id: 1,
+        question: "The _________ the exam is, the less confident I feel.",
+        options: [{k:"A", t:"more difficulter"}, {k:"B", t:"difficulter"}, {k:"C", t:"difficult"}, {k:"D", t:"more difficult"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Bài kiểm tra càng khó, tôi càng cảm thấy ít tự tin hơn.",
+            s2: "Cấu trúc so sánh kép: The + tính từ so sánh hơn + S + V, the + tính từ so sánh hơn + S + V.",
+            s3: "'Difficult' là tính từ dài, dạng so sánh hơn của nó bắt buộc phải là 'more difficult'. Do đó chọn D.",
+            s4: "Các phương án A và B sai ngữ pháp vì 'difficult' không thêm đuôi '-er'. C giữ nguyên mẫu là sai cấu trúc."
+        }
+    },
+    {
+        id: 2,
+        question: "The more colourful the flowers are, the _________ the garden looks.",
+        options: [{k:"A", t:"prettyer"}, {k:"B", t:"prettier"}, {k:"C", t:"pretty"}, {k:"D", t:"more pretty"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Hoa càng rực rỡ sắc màu, khu vườn trông càng đẹp hơn.",
+            s2: "Tính từ hai âm tiết kết thúc bằng đuôi '-y' như 'pretty' được tính là tính từ ngắn khi chia so sánh hơn (đổi -y thành -ier).",
+            s3: "Dạng so sánh đúng của 'pretty' là 'prettier'. Do đó chọn B.",
+            s4: "A sai chính tả. C không chia. D sai quy tắc chia tính từ đuôi -y ngắn."
+        }
+    },
+    {
+        id: 3,
+        question: "The ________ the rain is, the wetter she becomes.",
+        options: [{k:"A", t:"heavier"}, {k:"B", t:"heavyer"}, {k:"C", t:"more heavy"}, {k:"D", t:"more heavier"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Mưa càng nặng hạt, cô ấy càng trở nên ướt nhẹp.",
+            s2: "Tính từ đuôi '-y' ('heavy') biến đổi thành '-ier' trong câu so sánh hơn.",
+            s3: "'heavier' tuân thủ chuẩn quy tắc biến đổi chính tả tiếng Anh. Do đó chọn A.",
+            s4: "B sai chính tả vì giữ nguyên 'y'. C và D dùng thừa từ 'more'."
+        }
+    },
+    {
+        id: 4,
+        question: "The hotter the weather is, the _________ I feel.",
+        options: [{k:"A", t:"comfortablest"}, {k:"B", t:"less comfortabler"}, {k:"C", t:"comfortabler"}, {k:"D", t:"less comfortable"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Thời tiết càng nóng, tôi càng cảm thấy ít thoải mái hơn.",
+            s2: "So sánh giảm cấp: 'The less + tính từ nguyên mẫu'.",
+            s3: "'less comfortable' diễn đạt đúng quy luật càng ít thoải mái do thời tiết nóng nực. Chọn D.",
+            s4: "A là so sánh nhất. B và C viết sai cấu trúc từ 'comfortable' (không bao giờ thêm -er)."
+        }
+    },
+    {
+        id: 5,
+        question: "The more crowded the restaurant is, the ________ we have to wait.",
+        options: [{k:"A", t:"more long"}, {k:"B", t:"longer"}, {k:"C", t:"more longer"}, {k:"D", t:"long"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Nhà hàng càng đông đúc, chúng tôi càng phải chờ lâu hơn.",
+            s2: "'Long' là tính từ/trạng từ ngắn, dạng so sánh hơn là 'longer'.",
+            s3: "'longer' hoàn thiện cấu trúc so sánh kép song hành. Chọn B.",
+            s4: "A và C sai cấu trúc từ ngắn (không đi với more). D chưa chia."
+        }
+    },
+    {
+        id: 6,
+        question: "The old library was quite ______, but they recently renovated it.",
+        options: [{k:"A", t:"pricey"}, {k:"B", t:"reliable"}, {k:"C", t:"dusty"}, {k:"D", t:"quiet"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Thư viện cũ từng khá bụi bặm, nhưng gần đây họ đã cải tạo lại nó.",
+            s2: "Từ nối tương phản 'but' kết hợp với 'renovated' (cải tạo, làm mới) báo hiệu vế đầu phải mang tính chất xuống cấp của đồ cũ.",
+            s3: "'dusty' (bụi bặm, bám bụi) hoàn toàn phù hợp với thực trạng một thư viện cũ chưa sửa sang. Chọn C.",
+            s4: "Các từ khác như pricey (đắt đỏ), reliable (đáng tin) không tạo mạch đối lập phù hợp với việc sửa sang."
+        }
+    },
+    {
+        id: 7,
+        question: "Eating out in this city can be quite ______, especially at fancy restaurants.",
+        options: [{k:"A", t:"affordable"}, {k:"B", t:"pricey"}, {k:"C", t:"interesting"}, {k:"D", t:"reasonable"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Ăn tiệm ở thành phố này có thể khá đắt đỏ, đặc biệt là tại các nhà hàng sang trọng.",
+            s2: "Từ gợi ý mạnh: 'fancy restaurants' (nhà hàng sang trọng, cao cấp).",
+            s3: "'pricey' đồng nghĩa với 'expensive' (đắt tiền), bổ nghĩa chính xác cho ngữ cảnh nhà hàng sang chảnh. Chọn B.",
+            s4: "Affordable (giá cả phải chăng) và reasonable (hợp lý) mâu thuẫn hoàn toàn với từ 'fancy'."
+        }
+    },
+    {
+        id: 8,
+        question: "The city offers a ______ lifestyle with everything within reach.",
+        options: [{k:"A", t:"crowded"}, {k:"B", t:"noisy"}, {k:"C", t:"boring"}, {k:"D", t:"convenient"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Thành phố mang lại một lối sống tiện lợi với mọi thứ đều trong tầm tay.",
+            s2: "Cụm từ giải thích: 'everything within reach' (mọi thứ nằm trong tầm tay, dễ dàng tiếp cận).",
+            s3: "'convenient' (tiện lợi) giải thích trực tiếp cho lợi ích tiện ích cận kề của thành thị. Chọn D.",
+            s4: "Crowded (đông đúc), noisy (ồn ào), boring (tẻ nhạt) không bổ nghĩa phù hợp cho cụm 'trong tầm tay'."
+        }
+    },
+    {
+        id: 9,
+        question: "During ______ hour, the subway is always packed with commuters.",
+        options: [{k:"A", t:"rush"}, {k:"B", t:"low"}, {k:"C", t:"crowded"}, {k:"D", t:"liveable"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Vào giờ cao điểm, tàu điện ngầm luôn chật cứng người đi làm.",
+            s2: "Cụm từ cố định (Collocation): 'rush hour' nghĩa là giờ cao điểm trong giao thông.",
+            s3: "Chọn danh từ 'rush' ghép vào tạo thành thuật ngữ chỉ khung giờ kẹt xe, đông đúc. Chọn A.",
+            s4: "Các phương án khác không có sự kết hợp từ vựng tạo nghĩa hợp lệ với từ 'hour' trong văn cảnh giao thông."
+        }
+    },
+    {
+        id: 10,
+        question: "New York City is often referred to as a ________ due to its tall buildings and busy streets.",
+        options: [{k:"A", t:"public amenity"}, {k:"B", t:"entertainment center"}, {k:"C", t:"concrete jungle"}, {k:"D", t:"construction site"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Thành phố New York thường được gọi là một khu rừng bê tông vì có nhiều tòa nhà cao tầng và đường phố bận rộn.",
+            s2: "Hình ảnh ẩn dụ: 'tall buildings' (tòa nhà cao) và 'busy streets' (phố xá chật chội) mô tả đặc trưng một đô thị ngột ngạt.",
+            s3: "Cụm từ 'concrete jungle' (rừng bê tông) là thuật ngữ miêu tả các siêu đô thị lớn hiện đại. Chọn C.",
+            s4: "Public amenity (tiện ích công cộng) hay construction site (công trường) không phản ánh quy mô ẩn dụ này."
+        }
+    },
+    {
+        id: 11,
+        question: "The more invaluable world heritages are to humanity, _________.",
+        options: [{k:"A", t:"the more protected and preserving they are"}, {k:"B", t:"the more they are protected and preserved"}, {k:"C", t:"the more they have people protect and preserve"}, {k:"D", t:"the more people make them protect and preserve"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Di sản thế giới càng vô giá đối với nhân loại, chúng càng được bảo vệ và giữ gìn.",
+            s2: "Cấu trúc song hành câu bị động trong so sánh kép: The more + S + be + V3/ed.",
+            s3: "'the more they are protected and preserved' dùng đúng thể bị động của cấu trúc song hành động từ. Chọn B.",
+            s4: "A sai từ 'preserving' (chủ động). C và D dùng sai cấu trúc câu cầu khiến cấu tạo lủng củng."
+        }
+    },
+    {
+        id: 12,
+        question: "________ the temperature, ________ water turns into steam.",
+        options: [{k:"A", t:"Higher/ faster the"}, {k:"B", t:"The higher/ the faster"}, {k:"C", t:"The more higher/ the faster"}, {k:"D", t:"The higher/ the fast"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Nhiệt độ càng cao, nước chuyển hóa thành hơi nước càng nhanh.",
+            s2: "Cú pháp chuẩn của cả hai vế so sánh kép bắt buộc phải có mạo từ 'The' đứng đầu: The + short adj-er...",
+            s3: "'The higher / the faster' thỏa mãn tuyệt đối công thức với hai tính từ ngắn là high và fast. Chọn B.",
+            s4: "A thiếu 'the'. C dùng sai 'more higher'. D thiếu đuôi so sánh ở từ 'fast'."
+        }
+    },
+    {
+        id: 13,
+        question: "The older you are, ________.",
+        options: [{k:"A", t:"the more you may become worried"}, {k:"B", t:"the more worried you may become"}, {k:"C", t:"the more worry you may become"}, {k:"D", t:"you may become more worried"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Bạn càng lớn tuổi, bạn có lẽ càng trở nên lo lắng nhiều hơn.",
+            s2: "Công thức vế 2: The + comparative adj + S + V. Tính từ ở đây là 'worried'.",
+            s3: "Do đó, tính từ so sánh hơn 'the more worried' phải đảo lên trước chủ ngữ 'you' và động từ 'may become'. Chọn B.",
+            s4: "A đặt tính từ sai vị trí. C dùng danh từ 'worry' là sai. D thiếu chữ 'The' cấu trúc."
+        }
+    },
+    {
+        id: 14,
+        question: "The more challenging the exercises are, ________ we feel.",
+        options: [{k:"A", t:"the less bored"}, {k:"B", t:"the least bored"}, {k:"C", t:"the less boring"}, {k:"D", t:"the least boring"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Bài tập càng thử thách thách thức, chúng tôi càng đỡ cảm thấy nhàm chán.",
+            s2: "Tính từ chỉ cảm xúc của con người có dạng đuôi '-ed' ('bored'). Cấu trúc so sánh giảm: 'the less + adj'.",
+            s3: "'the less bored' thể hiện chuẩn xác cảm xúc con người (we feel). Chọn A.",
+            s4: "B và D dùng 'least' (so sánh nhất). C dùng 'boring' chỉ bản chất vật thể, không dùng cho cảm xúc người."
+        }
+    },
+    {
+        id: 15,
+        question: "The _________ you encounter failure, the more confident you are.",
+        options: [{k:"A", t:"more frequently"}, {k:"B", t:"as frequently"}, {k:"C", t:"most frequent"}, {k:"D", t:"more frequent"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Bạn càng thường xuyên đối mặt với thất bại, bạn càng trở nên tự tin hơn.",
+            s2: "Động từ 'encounter' (đối mặt, bắt gặp) đòi hỏi một trạng từ (adverb) bổ nghĩa hành động.",
+            s3: "Trạng từ của từ này là 'frequently', dạng so sánh hơn là 'more frequently'. Chọn A.",
+            s4: "D sai vì 'frequent' là tính từ, không bổ nghĩa được cho động từ thường 'encounter'."
+        }
+    },
+    {
+        id: 16,
+        question: "The _________ the mountain is, the harder it is to climb.",
+        options: [{k:"A", t:"taller"}, {k:"B", t:"more tall"}, {k:"C", t:"tall"}, {k:"D", t:"more taller"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Ngọn núi càng cao, càng khó để leo lên.",
+            s2: "'Tall' là tính từ ngắn (1 âm tiết).",
+            s3: "Dạng so sánh hơn của 'tall' đơn giản là thêm đuôi -er thành 'taller'. Chọn A.",
+            s4: "B và D sai vì dùng 'more' với tính từ ngắn."
+        }
+    },
+    {
+        id: 17,
+        question: "The closer the deadline gets, the __________ John feels.",
+        options: [{k:"A", t:"stressed"}, {k:"B", t:"more stresseder"}, {k:"C", t:"more stressed"}, {k:"D", t:"stresseder"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Hạn chót càng đến gần, John càng cảm thấy căng thẳng.",
+            s2: "Tính từ cảm xúc đuôi '-ed' ('stressed') được xem là tính từ dài khi áp dụng quy tắc thêm 'more'.",
+            s3: "Dạng so sánh hơn chính xác là 'more stressed'. Chọn C.",
+            s4: "B và D viết sai hoàn toàn dạng thức phái sinh của tính từ."
+        }
+    },
+    {
+        id: 18,
+        question: "The darker the night is, the _________ the shadows become.",
+        options: [{k:"A", t:"scaryer"}, {k:"B", t:"scarier"}, {k:"C", t:"more scarier"}, {k:"D", t:"scary"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Đêm càng tối, những chiếc bóng trông càng đáng sợ hơn.",
+            s2: "Tính từ 'scary' kết thúc bằng 'y', chuyển đổi thành 'scarier' trong phép so sánh hơn.",
+            s3: "'scarier' viết đúng quy chuẩn chính tả. Chọn B.",
+            s4: "A lỗi đổi chữ cái, C dùng thừa từ 'more'."
+        }
+    },
+    {
+        id: 19,
+        question: "The busier the street is, the less _________ the walk becomes.",
+        options: [{k:"A", t:"enjoyablest"}, {k:"B", t:"more enjoyable"}, {k:"C", t:"enjoyabler"}, {k:"D", t:"enjoyable"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Đường phố càng bận rộn náo nhiệt, việc đi bộ càng kém thú vị đi.",
+            s2: "Cấu trúc so sánh giảm cấp: The less + tính từ nguyên mẫu.",
+            s3: "Vì đã có 'less' làm từ chỉ hướng so sánh hơn, từ 'enjoyable' phải giữ nguyên mẫu. Chọn D.",
+            s4: "Các đáp án khác cố tình biến đổi đuôi của từ 'enjoyable' một cách sai trái."
+        }
+    },
+    {
+        id: 20,
+        question: "The clearer the sky is, the __________ the stars shine at night.",
+        options: [{k:"A", t:"brighter"}, {k:"B", t:"bright"}, {k:"C", t:"more brightest"}, {k:"D", t:"more brighter"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Bầu trời càng trong xanh, các ngôi sao ban đêm tỏa sáng càng rực rỡ.",
+            s2: "Động từ 'shine' nhận từ bổ nghĩa dạng trạng từ ngắn (bright/brighter).",
+            s3: "'brighter' hoàn thiện đúng vế sau của cấu trúc kép song hành. Chọn A.",
+            s4: "C và D vi phạm nghiêm trọng lỗi trùng lặp từ chỉ cấp độ so sánh hơn."
+        }
+    },
+    {
+        id: 21,
+        question: "Living in this city is much ______ because of low crime rate.",
+        options: [{k:"A", t:"more dangerous"}, {k:"B", t:"quieter"}, {k:"C", t:"safer"}, {k:"D", t:"more beautiful"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Sống ở thành phố này an toàn hơn nhiều vì tỷ lệ tội phạm thấp.",
+            s2: "Từ gợi ý nhân quả: 'low crime rate' (tỷ lệ tội phạm ở mức thấp).",
+            s3: "Tỷ lệ tội phạm thấp đồng nghĩa với việc môi trường sống 'safer' (an toàn hơn). Chọn C.",
+            s4: "More dangerous (nguy hiểm hơn) đảo ngược nghĩa logic. Quieter (yên tĩnh) không liên quan trực tiếp tội phạm."
+        }
+    },
+    {
+        id: 22,
+        question: "I hope that the ______ underground train system in Ho Chi Minh City will run soon.",
+        options: [{k:"A", t:"metro"}, {k:"B", t:"road"}, {k:"C", t:"car"}, {k:"D", t:"tram"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Tôi hy vọng hệ thống tàu điện ngầm metro ở Thành phố Hồ Chí Minh sẽ sớm đi vào hoạt động.",
+            s2: "Định nghĩa từ vựng: 'underground train system' (hệ thống tàu chạy dưới lòng đất) chính là tàu điện ngầm.",
+            s3: "Thuật ngữ quốc tế và đời sống cho hệ thống này là 'metro'. Chọn A.",
+            s4: "Road (đường bộ), car (ô tô), tram (tàu điện mặt đất) không khớp định nghĩa chạy ngầm dưới đất."
+        }
+    },
+    {
+        id: 23,
+        question: "In the old days, Ha Noi was not ______ as it is now.",
+        options: [{k:"A", t:"full"}, {k:"B", t:"short"}, {k:"C", t:"crowded"}, {k:"D", t:"high"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Ngày xưa, Hà Nội không đông đúc như bây giờ.",
+            s2: "So sánh bằng dạng phủ định 'not + adj + as'. Bối cảnh so sánh mật độ dân cư xưa và nay.",
+            s3: "'crowded' phản ánh chính xác sự tăng trưởng dân số bùng nổ của thủ đô hiện nay. Chọn C.",
+            s4: "Các tính từ short (ngắn), high (cao) không dùng để mô tả đặc tính dân số đô thị."
+        }
+    },
+    {
+        id: 24,
+        question: "Many people in this neighbourhood complain about the lack of ______ amenities.",
+        options: [{k:"A", t:"private"}, {k:"B", t:"public"}, {k:"C", t:"popular"}, {k:"D", t:"common"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Nhiều người dân trong khu phố này phàn nàn về việc thiếu các tiện ích công cộng.",
+            s2: "Cụm danh từ cố định trong bài học: 'public amenities' (các công trình tiện ích công cộng như công viên, nhà vệ sinh, trạm xe buýt).",
+            s3: "Từ 'public' kết hợp hoàn hảo để tạo nghĩa các cơ sở vật chất dùng chung phục vụ dân sinh. Chọn B.",
+            s4: "Private (riêng tư) ngược nghĩa vì người dân không phàn nàn thiếu đồ dùng cá nhân của người khác."
+        }
+    },
+    {
+        id: 25,
+        question: "The main attraction of that mountainous province is the ______ market.",
+        options: [{k:"A", t:"liveable"}, {k:"B", t:"boring"}, {k:"C", t:"vibrant"}, {k:"D", t:"bustling"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Điểm thu hút chính của tỉnh miền núi đó là ngôi chợ nhộn nhịp.",
+            s2: "Sự kết hợp từ kinh điển (Collocation): 'bustling market' để tả một ngôi chợ đông đúc kẻ bán người mua, tấp nập âm thanh sinh động.",
+            s3: "'bustling' (náo nhiệt, tấp nập) là tính từ đặc tả chuẩn nhất cho quang cảnh chợ vùng cao. Chọn D.",
+            s4: "Liveable chỉ dùng cho thành phố đáng sống, không dùng bổ nghĩa cho từ khu chợ (market)."
+        }
+    },
+    {
+        id: 26,
+        question: "Hex: Unfortunately, this area has a ______.",
+        options: [{k:"A", t:"low noise level"}, {k:"B", t:"high crime rate"}, {k:"C", t:"clean environment"}, {k:"D", t:"high safety level"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Thật không may, khu vực này có tỷ lệ tội phạm cao.",
+            s2: "Trạng từ chỉ định cảm xúc tiêu cực: 'Unfortunately' (Thật không may, đáng tiếc là).",
+            s3: "Do đó, vế sau phải là một điều xấu, tiêu cực. 'high crime rate' (tỷ lệ tội phạm cao) là đáp án tiêu cực duy nhất. Chọn B.",
+            s4: "A, C, D đều là những điểm tích cực, tốt đẹp, mâu thuẫn với từ cảnh báo gắt 'Unfortunately'."
+        }
+    },
+    {
+        id: 27,
+        question: "Be cautious of ______ in crowded areas.",
+        options: [{k:"A", t:"pickpocketing"}, {k:"B", t:"crime-free"}, {k:"C", t:"safety"}, {k:"D", t:"security"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Hãy thận trọng với nạn móc túi ở những khu vực đông người.",
+            s2: "Cấu trúc cảnh báo: 'Be cautious of + N/V-ing' (Hãy cẩn thận với mối nguy hại nào đó).",
+            s3: "'pickpocketing' (nạn móc túi) là tệ nạn phổ biến nhất diễn ra tại nơi đông đúc ('crowded areas'). Chọn A.",
+            s4: "B, C, D mang nghĩa tốt (an toàn, bảo an), không ai bảo đi 'cẩn thận/thận trọng' với sự an toàn cả."
+        }
+    },
+    {
+        id: 28,
+        question: "Despite the noise, this neighborhood is quite ______. ",
+        options: [{k:"A", t:"dangerous"}, {k:"B", t:"liveable"}, {k:"C", t:"silent"}, {k:"D", t:"careful"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Bất chấp tiếng ồn, khu phố này khá là đáng sống.",
+            s2: "Giới từ chỉ sự nhượng bộ 'Despite' (Mặc dù) báo hiệu hai vế có tính chất trái ngược nhau. Vế trước chê 'noise' (ồn ào) thì vế sau phải là khen.",
+            s3: "'liveable' (đáng sống) tạo nên sự đối lập tích cực hợp lý cho chất lượng khu phố. Chọn B.",
+            s4: "A chê tiếp là sai logic. C (yên lặng) mâu thuẫn trực tiếp vì đầu câu đã bảo là có noise."
+        }
+    },
+    {
+        id: 29,
+        question: "The ______ metro system is efficient for daily commuting.",
+        options: [{k:"A", t:"leftover"}, {k:"B", t:"construction"}, {k:"C", t:"underground"}, {k:"D", t:"traffic jam"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Hệ thống tàu điện ngầm dưới lòng đất hoạt động hiệu quả cho việc đi lại hàng ngày.",
+            s2: "Tính chất của hệ thống tàu metro đô thị đặc trưng.",
+            s3: "Tính từ 'underground' (ngầm dưới lòng đất) làm rõ bản chất vận hành của tàu điện tiện ích này. Chọn C.",
+            s4: "Leftover (thức ăn thừa) hoàn toàn vô lý khi ghép nghĩa vào câu xe cộ công cộng."
+        }
+    },
+    {
+        id: 30,
+        question: "Many families prefer to live in the quieter ______. ",
+        options: [{k:"A", t:"suburbs"}, {k:"B", t:"centers"}, {k:"C", t:"amenities"}, {k:"D", t:"transportation"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Nhiều gia đình thích sống ở vùng ngoại ô yên tĩnh hơn.",
+            s2: "Địa điểm có đặc tính 'quieter' (yên tĩnh hơn) đối lập với sự ồn ào của trung tâm thành phố.",
+            s3: "'suburbs' (vùng ngoại ô) là nơi có không gian thoáng, yên bình thích hợp cho các gia đình định cư ổn định. Chọn A.",
+            s4: "Centers (trung tâm) thì cực kỳ ồn ào, amenities và transportation là danh từ chỉ vật thể/dịch vụ."
+        }
+    },
+    {
+        id: 31,
+        question: "The more tired she is, the less __________ she becomes.",
+        options: [{k:"A", t:"more patienter"}, {k:"B", t:"patienter"}, {k:"C", t:"patient"}, {k:"D", t:"more patient"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Cô ấy càng mệt mỏi, cô ấy càng trở nên bớt kiên nhẫn.",
+            s2: "Ngữ pháp cấu trúc giảm cấp: The less + tính từ nguyên mẫu không biến đổi.",
+            s3: "Do đứng sau 'the less', tính từ 'patient' bắt buộc giữ nguyên thể dạng từ gốc. Chọn C.",
+            s4: "Các câu khác cố tình nhồi nhét thêm dấu hiệu so sánh hơn là sai quy tắc kép."
+        }
+    },
+    {
+        id: 32,
+        question: "The _________ the movie is, the __________ I feel.",
+        options: [{k:"A", t:"long/ more bored"}, {k:"B", t:"more long/ more bored"}, {k:"C", t:"longer/ boreder"}, {k:"D", t:"longer/ more bored"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Bộ phim càng dài, tôi càng cảm thấy buồn ngủ/nhàm chán.",
+            s2: "Vế 1 dùng tính từ ngắn 'long' -> 'longer'. Vế 2 dùng tính từ trạng thái cảm xúc dài 'bored' -> 'more bored'.",
+            s3: "Sự kết hợp 'longer / more bored' đáp ứng chính xác công thức ngữ pháp song hành. Chọn D.",
+            s4: "B sai 'more long', C sai từ chế giễu ngữ pháp 'boreder'."
+        }
+    },
+    {
+        id: 33,
+        question: "The ________ the computer is, the ___________ the price you have to pay.",
+        options: [{k:"A", t:"more modern/ higher"}, {k:"B", t:"moderner/ higher"}, {k:"C", t:"more modern/ more high"}, {k:"D", t:"moderner/ more high"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Máy tính càng hiện đại, mức giá bạn phải trả càng cao.",
+            s2: "'Modern' là tính từ dài -> 'more modern'. 'High' là tính từ ngắn -> 'higher'.",
+            s3: "Cặp biến đổi chuẩn xác là 'more modern / higher'. Chọn A.",
+            s4: "B sai 'moderner', C sai 'more high'."
+        }
+    },
+    {
+        id: 34,
+        question: "The _________ the music is, the less __________ my brother becomes.",
+        options: [{k:"A", t:"louder/ more focused"}, {k:"B", t:"more loud/ focused"}, {k:"C", t:"louder/ focused"}, {k:"D", t:"more loud/ focuseder"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Tiếng nhạc càng to, em trai tôi càng kém tập trung hơn.",
+            s2: "Vế 1: 'loud' là tính từ ngắn -> 'louder'. Vế 2: cấu trúc giảm cấp với 'the less' + tính từ giữ nguyên dạng gốc ('focused').",
+            s3: "Kết hợp đúng ngữ pháp tạo ra cặp cụm từ 'louder / focused'. Chọn C.",
+            s4: "A sai vì thừa từ 'more' sau từ 'less'. B dùng sai 'more loud'."
+        }
+    },
+    {
+        id: 35,
+        question: "The _____ the weather is, the ________ clothes you need to wear.",
+        options: [{k:"A", t:"colder/ warmer"}, {k:"B", t:"colder/ more warm"}, {k:"C", t:"more cold/ warmer"}, {k:"D", t:"more cold/ warm"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Thời tiết càng lạnh, bạn càng cần phải mặc quần áo ấm hơn.",
+            s2: "Cả 'cold' và 'warm' đều thuộc nhóm tính từ ngắn 1 âm tiết, nhận đuôi '-er' khi so sánh.",
+            s3: "'colder / warmer' là cặp so sánh thuận logic sinh hoạt và chuẩn xác ngữ pháp nhất. Chọn A.",
+            s4: "Các lựa chọn còn lại dùng sai từ điều phối 'more' cho tính từ ngắn."
+        }
+    },
+    {
+        id: 36,
+        question: "The new ______ features a cinema, bowling alley, and arcade.",
+        options: [{k:"A", t:"traffic jam"}, {k:"B", t:"entertainment centre"}, {k:"C", t:"concrete jungle"}, {k:"D", t:"construction site"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Trung tâm giải trí mới có rạp chiếu phim, sân chơi bowling và khu trò chơi điện tử.",
+            s2: "Phân tích các cơ sở giải trí đi kèm: 'cinema, bowling alley, arcade'.",
+            s3: "Các địa điểm vui chơi này chỉ có thể nằm bên trong một 'entertainment centre' (trung tâm giải trí). Chọn B.",
+            s4: "Không thể mở rạp phim trong một vụ tắc đường (traffic jam) hay công trường xây dựng (construction site)."
+        }
+    },
+    {
+        id: 37,
+        question: "Good ______ practices are essential to prevent the spread of diseases.",
+        options: [{k:"A", t:"construction"}, {k:"B", t:"hygiene"}, {k:"C", t:"leftover"}, {k:"D", t:"downtown"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Thói quen vệ sinh tốt là điều thiết yếu để ngăn ngừa sự lây lan của dịch bệnh.",
+            s2: "Mục đích hành động: 'prevent the spread of diseases' (ngăn chặn dịch bệnh lan rộng).",
+            s3: "Thuật ngữ y tế học đường: 'hygiene practices' nghĩa là việc thực hành giữ gìn vệ sinh sạch sẽ. Chọn B.",
+            s4: "Vệ sinh mới giúp ngừa bệnh, việc xây dựng (construction) hay đồ ăn thừa (leftover) không có công năng này."
+        }
+    },
+    {
+        id: 38,
+        question: "My allergies cause ______ during springtime.",
+        options: [{k:"A", t:"road dust"}, {k:"B", t:"underground system"}, {k:"C", t:"congested road"}, {k:"D", t:"itchy eyes"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Bệnh dị ứng của tôi gây ra tình trạng ngứa mắt vào mùa xuân.",
+            s2: "Chủ ngữ y tế: 'allergies' (chứng dị ứng phấn hoa/thời tiết) tác động trực tiếp tạo triệu chứng cơ thể người.",
+            s3: "'itchy eyes' (mắt bị ngứa, đỏ) là biểu hiện lâm sàng trực quan của dị ứng mùa xuân. Chọn D.",
+            s4: "Dị ứng cơ thể không thể tự sinh ra bụi đường (road dust) hay hệ thống tàu điện ngầm được."
+        }
+    },
+    {
+        id: 39,
+        question: "______ is a common issue in large cities.",
+        options: [{k:"A", t:"Traffic light"}, {k:"B", t:"Traffic flow"}, {k:"C", t:"Traffic safety"}, {k:"D", t:"Traffic congestion"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Ùn tắc giao thông là một vấn đề phổ biến ở các thành phố lớn.",
+            s2: "Từ khóa định hướng tiêu cực: 'issue' (vấn đề nan giải, vấn nạn đô thị).",
+            s3: "'Traffic congestion' (sự ùn tắc, kẹt xe xe cộ) là vấn nạn đau đầu kinh điển của mọi siêu đô thị lớn. Chọn D.",
+            s4: "Đèn giao thông (Traffic light) hay dòng chảy giao thông (Traffic flow) là tiện ích điều phối, không phải tai họa đô thị."
+        }
+    },
+    {
+        id: 40,
+        question: "The ______ streets of downtown are filled with people rushing to work.",
+        options: [{k:"A", t:"bustling"}, {k:"B", t:"special"}, {k:"C", t:"empty"}, {k:"D", t:"quiet"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Những con phố nhộn nhịp ở trung tâm thành phố chật kín người đang vội vã đi làm.",
+            s2: "Ngữ cảnh miêu tả: 'filled with people rushing to work' (đầy ắp dòng người đang hối hả chạy đua tới công sở).",
+            s3: "Tính từ 'bustling' (nhộn nhịp, rộn ràng, hối hả) lột tả hoàn chỉnh bộ mặt đường phố giờ đi làm. Chọn A.",
+            s4: "Mâu thuẫn hoàn toàn với từ empty (trống rỗng) hay quiet (yên tĩnh)."
+        }
+    },
+    {
+        id: 41,
+        question: "I ______ a fever last night.",
+        options: [{k:"A", t:"came down with"}, {k:"B", t:"cut down on"}, {k:"C", t:"got on with"}, {k:"D", t:"ran out of"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Tôi đã bị sốt vào tối hôm qua.",
+            s2: "Cụm động từ chỉ sức khỏe: 'come down with + một căn bệnh' nghĩa là bị mắc bệnh, nhiễm bệnh gì đó.",
+            s3: "Dạng quá khứ 'came down with' đi liền với 'a fever' (bị sốt) hoàn toàn chuẩn xác. Chọn A.",
+            s4: "Cut down on (cắt giảm chi tiêu/ăn uống), got on with (hòa thuận với ai), ran out of (cạn kiệt tài nguyên)."
+        }
+    },
+    {
+        id: 42,
+        question: "The city government aims to ______ environmental initiatives.",
+        options: [{k:"A", t:"get around"}, {k:"B", t:"hand down"}, {k:"C", t:"carry out"}, {k:"D", t:"give up"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Chính quyền thành phố đặt mục tiêu thực hiện các sáng kiến về môi trường.",
+            s2: "Cụm động từ hành động kết hợp tân ngữ: 'carry out + plan/survey/initiative' mang nghĩa tiến hành, thực thi, triển khai.",
+            s3: "'carry out' kết hợp với danh từ 'initiatives' tạo nghĩa triển khai dự án môi trường thành công. Chọn C.",
+            s4: "Hand down (truyền lại đời sau), give up (từ bỏ mục tiêu) đều sai lệch nghiêm trọng hướng câu."
+        }
+    },
+    {
+        id: 43,
+        question: "Let's ______ at the local café this weekend!",
+        options: [{k:"A", t:"get on with"}, {k:"B", t:"hang out"}, {k:"C", t:"come down"}, {k:"D", t:"cut down on"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Tụi mình cùng đi chơi ở quán cà phê địa phương vào cuối tuần này đi!",
+            s2: "Cụm từ chỉ hành vi tụ tập xã giao giải trí: 'hang out' (đi chơi, tán gẫu phóng khoáng với bạn bè).",
+            s3: "Địa điểm 'at the local café' là nơi lý tưởng để thực hiện hoạt động 'hang out'. Chọn B.",
+            s4: "Get on with (hòa hợp tiến độ), cut down on (cắt giảm lượng tiêu thụ) không đi với địa điểm quán xá kiểu này."
+        }
+    },
+    {
+        id: 44,
+        question: "Unfortunately, I ______ a cold last week.",
+        options: [{k:"A", t:"handed down"}, {k:"B", t:"ran out of"}, {k:"C", t:"came down with"}, {k:"D", t:"gave up"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Thật không may, tuần trước tôi đã bị cảm lạnh.",
+            s2: "Tân ngữ 'a cold' (trận cảm lạnh). Cụm động từ tương thích duy nhất cho y khoa bệnh lý là 'come down with'.",
+            s3: "Chia thì quá khứ đơn biến đổi thành 'came down with'. Chọn C.",
+            s4: "Các phương án khác mang nghĩa truyền lại, cạn kiệt, từ bỏ không liên quan cấu trúc triệu chứng bệnh."
+        }
+    },
+    {
+        id: 45,
+        question: "I need to ______ sugary snacks for better health.",
+        options: [{k:"A", t:"run out of"}, {k:"B", t:"cut down on"}, {k:"C", t:"get on with"}, {k:"D", t:"take care of"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Tôi cần phải cắt giảm đồ ăn vặt chứa nhiều đường để có sức khỏe tốt hơn.",
+            s2: "Mục tiêu sức khỏe lành mạnh: xử lý lượng 'sugary snacks' (đồ ăn ngọt có hại).",
+            s3: "Cụm động từ 'cut down on' mang nghĩa chủ động tiết chế, giảm thiểu hàm lượng tiêu thụ vào cơ thể. Chọn B.",
+            s4: "Run out of (bị hết sạch), take care of (chăm sóc nâng niu đồ ăn ngọt) sai logic hành động y tế."
+        }
+    },
+    {
+        id: 46,
+        question: "We plan to carry ________ a survey to gather opinions from the community.",
+        options: [{k:"A", t:"of"}, {k:"B", t:"around"}, {k:"C", t:"out"}, {k:"D", t:"in"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Chúng tôi lên kế hoạch tiến hành một cuộc khảo sát để thu thập ý kiến từ cộng đồng.",
+            s2: "Kiểm tra giới từ đi kèm động từ 'carry'. Cụm từ đi với 'a survey' cố định.",
+            s3: "Giới từ 'out' tạo dựng nên cụm từ bất biến 'carry out' (tiến hành nghiên cứu/khảo sát). Chọn C.",
+            s4: "Các giới từ khác không tạo thành cụm phrasal verb có nghĩa tương tự trong tiếng Anh."
+        }
+    },
+    {
+        id: 47,
+        question: "My friends often get ________ the city by motorbike every Sunday.",
+        options: [{k:"A", t:"for"}, {k:"B", t:"on"}, {k:"C", t:"with"}, {k:"D", t:"around"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Bạn bè của tôi thường đi lại vòng quanh thành phố bằng xe máy vào mỗi Chủ Nhật.",
+            s2: "Hành động di chuyển du lịch, đi quanh một khu vực: 'get around' (đi lại, di chuyển từ nơi này đến nơi khác).",
+            s3: "Giới từ 'around' kết hợp hoàn chỉnh nghĩa du ngoạn khám phá phố phường. Chọn D.",
+            s4: "Get on (lên xe), get with không diễn đạt được hành vi đi vi vu quanh địa giới đô thị."
+        }
+    },
+    {
+        id: 48,
+        question: "They are trying to cut down ________ unnecessary expenses to save money for their vacation.",
+        options: [{k:"A", t:"on"}, {k:"B", t:"in"}, {k:"C", t:"to"}, {k:"D", t:"out"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Họ đang cố gắng cắt giảm những chi phí không cần thiết để tiết kiệm tiền cho kỳ nghỉ.",
+            s2: "Công thức ba chữ đầy đủ của cụm động từ giảm tải: 'cut down on + N'.",
+            s3: "Bắt buộc đi kèm giới từ 'on' để mang nghĩa giảm bớt định lượng chi tiêu ngân sách. Chọn A.",
+            s4: "Các giới từ B, C, D sai quy tắc kết hợp thành ngữ của động từ 'cut'."
+        }
+    },
+    {
+        id: 49,
+        question: "Mark prefers hanging out ________ his siblings rather than playing alone.",
+        options: [{k:"A", t:"with"}, {k:"B", t:"on"}, {k:"C", t:"in"}, {k:"D", t:"to"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Mark thích đi chơi giao lưu với anh chị em của mình hơn là chơi một mình.",
+            s2: "Cụm phrasal verb kết nối đối tác con người: 'hang out with + đối tượng'.",
+            s3: "Giới từ 'with' chỉ sự đồng hành cùng ai đó đi chơi giải trí. Chọn A.",
+            s4: "Các giới từ khác hoàn toàn không cấu tạo nên nghĩa kết nối bè bạn/người thân."
+        }
+    },
+    {
+        id: 50,
+        question: "Tom came down ________ food poisoning after eating at that new restaurant.",
+        options: [{k:"A", t:"of"}, {k:"B", t:"on"}, {k:"C", t:"to"}, {k:"D", t:"with"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Tom đã bị ngộ độc thực phẩm sau khi ăn tại nhà hàng mới mở đó.",
+            s2: "Tân ngữ bệnh lý ngộ độc: 'food poisoning'. Công thức nhiễm bệnh: 'come down with'.",
+            s3: "Bổ sung từ 'with' để hoàn chỉnh cụm động từ chỉ trạng thái đổ bệnh. Chọn D.",
+            s4: "Các phương án giới từ khác hoàn toàn vô nghĩa khi đi chung bộ ba từ này."
+        }
+    },
+    {
+        id: 51,
+        question: "My mother always picks me ________ after school.",
+        options: [{k:"A", t:"by"}, {k:"B", t:"up"}, {k:"C", t:"to"}, {k:"D", t:"with"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Mẹ tôi luôn luôn đón tôi sau giờ học.",
+            s2: "Hành động đến một địa điểm để đón ai đó bằng xe: 'pick someone up'.",
+            s3: "Từ 'up' là mảnh ghép duy nhất tạo nên hành động đón con đi học về. Chọn B.",
+            s4: "Pick by, pick to không tồn tại cấu trúc có nghĩa tương đương."
+        }
+    },
+    {
+        id: 52,
+        question: "Lan visited her grandparents in another city ________ plane last month.",
+        options: [{k:"A", t:"at"}, {k:"B", t:"to"}, {k:"C", t:"for"}, {k:"D", t:"by"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Lan đã đi thăm ông bà ở một thành phố khác bằng máy bay vào tháng trước.",
+            s2: "Ngữ pháp chỉ phương tiện di chuyển giao thông công cộng: 'by + phương tiện' (không có mạo từ đứng giữa).",
+            s3: "'by plane' tức là di chuyển thông qua đường hàng không, dùng máy bay. Chọn D.",
+            s4: "At, to, for sai giới từ chỉ phương thức vận tải."
+        }
+    },
+    {
+        id: 53,
+        question: "We need to find ________ where the nearest supermarket is.",
+        options: [{k:"A", t:"out"}, {k:"B", t:"to"}, {k:"C", t:"for"}, {k:"D", t:"of"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Chúng ta cần tìm hiểu xem siêu thị gần nhất nằm ở đâu.",
+            s2: "Hành động tìm kiếm thông tin, phát hiện, tìm ra lời giải: 'find out'.",
+            s3: "Sự kết hợp 'find out' biến đổi động từ tìm kiếm thông thường thành hành vi khám phá thông tin. Chọn A.",
+            s4: "Find to/of/for sai hoàn toàn ngữ pháp phrasal verb."
+        }
+    },
+    {
+        id: 54,
+        question: "I need to take care ________ my little brother while my parents are out.",
+        options: [{k:"A", t:"on"}, {k:"B", t:"of"}, {k:"C", t:"in"}, {k:"D", t:"up"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Tôi cần chăm sóc em trai nhỏ của mình trong khi bố mẹ đi vắng.",
+            s2: "Cụm thành từ cố định mang tính bảo bọc: 'take care of someone' (chăm nom, trông nom, săn sóc ai đó).",
+            s3: "Bắt buộc chọn giới từ 'of' theo quy ước cố định của danh từ 'care'. Chọn B.",
+            s4: "Take care on/in/up hoàn toàn không tồn tại trong từ điển học thuật."
+        }
+    },
+    {
+        id: 55,
+        question: "They always hang ________ with each other during lunch breaks.",
+        options: [{k:"A", t:"at"}, {k:"B", t:"to"}, {k:"C", t:"out"}, {k:"D", t:"in"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Họ luôn tụ tập đi chơi với nhau trong suốt các giờ nghỉ trưa.",
+            s2: "Cụm từ gốc quen thuộc tả hoạt động vui chơi bè bạn: 'hang out with'.",
+            s3: "Từ còn thiếu là trạng từ hướng ngoại 'out'. Chọn C.",
+            s4: "Hang at/to/in không tạo ra cụm hành vi tán gẫu bạn bè."
+        }
+    },
+    {
+        id: 56,
+        question: "He spent a year in India and loves spicy food. ______ the food is, ______ he likes it.",
+        options: [{k:"A", t:"The hotter/ the more and more"}, {k:"B", t:"The hotter/ the more"}, {k:"C", t:"The more and more hot/ the more"}, {k:"D", t:"The hottest/ the most"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Anh ấy đã ở Ấn Độ một năm và rất mê đồ ăn cay. Đồ ăn càng cay, anh ấy càng thích.",
+            s2: "Áp dụng cấu trúc so sánh kép chuẩn: The + short adj-er, the + more + S + V.",
+            s3: "'hot' là tính từ ngắn đổi thành 'the hotter'. Động từ 'like' dùng cấu trúc tăng cấp độ 'the more'. Kết hợp lại chọn B.",
+            s4: "A dùng thừa 'and more'. C dùng 'more and more hot' sai tính từ ngắn. Ergo chọn B."
+        }
+    },
+    {
+        id: 57,
+        question: "______ he drank, ______ he became.",
+        options: [{k:"A", t:"More/ more violent"}, {k:"B", t:"The most/ the most violent"}, {k:"C", t:"The more/ the more violent"}, {k:"D", t:"The less/ less violent"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Anh ta càng uống nhiều rượu, anh ta càng trở nên hung hãn hung dữ hơn.",
+            s2: "Cú pháp bắt buộc có cặp từ 'The... the...' đứng đầu song song hai mệnh đề.",
+            s3: "'The more' (với hành động uống) đi cùng 'the more violent' (tính từ dài của violent) tạo mạch so sánh kép chuẩn xác. Chọn C.",
+            s4: "A thiếu mạo từ 'The'. B dùng so sánh nhất. D vế sau thiếu mạo từ 'the'."
+        }
+    },
+    {
+        id: 58,
+        question: "Earning money has always been the thing that pleases him most. ________ he becomes, ______he is.",
+        options: [{k:"A", t:"The more rich/ the more happy"}, {k:"B", t:"The richest/ the happiest"}, {k:"C", t:"The richer/ the happier"}, {k:"D", t:"Richer and richer/ happier and happier"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Kiếm tiền luôn là điều làm anh ta hài lòng nhất. Anh ta càng giàu, anh ta càng hạnh phúc.",
+            s2: "Hai tính từ là 'rich' (ngắn) và 'happy' (kết thúc bằng -y biến tính thành ngắn) đều nhận đuôi '-er'.",
+            s3: "Biến đổi đồng bộ thành cấu trúc 'The richer..., the happier...'. Chọn C.",
+            s4: "A dùng từ 'more' lỗi thô thiển cho tính từ ngắn. B dùng so sánh nhất."
+        }
+    },
+    {
+        id: 59,
+        question: "________ you study for these exams, ________ you will do.",
+        options: [{k:"A", t:"The harder/ the better"}, {k:"B", t:"The more/ the much"}, {k:"C", t:"The hardest/ the best"}, {k:"D", t:"The more hard/ the more good"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Bạn càng học hành chăm chỉ cho các kỳ thi này, bạn sẽ làm bài càng tốt hơn.",
+            s2: "'Hard' đổi thành trạng từ so sánh hơn là 'harder'. 'Well' (làm bài tốt) biến đổi bất quy tắc thành 'better'.",
+            s3: "Tổ hợp tạo ra 'The harder / the better' hoàn mỹ theo cấu trúc tăng tiến thành công. Chọn A.",
+            s4: "D dùng từ 'more hard' và 'more good' sai hoàn toàn quy tắc biến đổi cốt lõi."
+        }
+    },
+    {
+        id: 60,
+        question: "My neighbor is driving me mad! It seems that ______ it is at night, ______ he plays his music!",
+        options: [{k:"A", t:"the less/ the more loud"}, {k:"B", t:"the less/ less"}, {k:"C", t:"the more late/ the more loudly"}, {k:"D", t:"the later/ the louder"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Người hàng xóm đang làm tôi phát điên lên! Dường như đêm càng muộn, anh ta mở nhạc càng to!",
+            s2: "Tính từ ngắn 'late' biến thành 'the later'. Trạng từ ngắn 'loud' bổ nghĩa cho động từ hành động 'plays' đổi thành 'the louder'.",
+            s3: "Cặp so sánh trùng khớp tuyệt đối quy luật là 'the later / the louder'. Chọn D.",
+            s4: "C sai vì 'late' không dùng 'more'. A và B sai lệch ngữ nghĩa phản ánh thực tế phàn nàn."
+        }
+    },
+    {
+        id: 61,
+        question: "There are so many high buildings in New York City that it looks like a ______. ",
+        options: [{k:"A", t:"public transport"}, {k:"B", t:"traffic jam"}, {k:"C", t:"concrete jungle"}, {k:"D", t:"city centre"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Có quá nhiều tòa nhà cao tầng ở Thành phố New York đến mức trông nó như một khu rừng bê tông.",
+            s2: "Hình ảnh ẩn dụ tương thích trực tiếp với nguyên nhân 'high buildings' (nhà cao tầng ngút ngàn).",
+            s3: "'concrete jungle' phác họa hoàn hảo khung cảnh toàn bê tông cốt thép ngột ngạt của đại đô thị. Chọn C.",
+            s4: "Các danh từ khác không đại diện cho hình ảnh ví von so sánh 'looks like' này."
+        }
+    },
+    {
+        id: 62,
+        question: "Hong Kong is becoming a concrete ______ as it has too many buildings.",
+        options: [{k:"A", t:"forest"}, {k:"B", t:"jungle"}, {k:"C", t:"acne"}, {k:"D", t:"hygiene"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Hồng Kông đang trở thành một khu rừng bê tông vì có quá nhiều tòa nhà.",
+            s2: "Thành ngữ cố định mô tả kiến trúc đô thị nhân tạo: 'concrete jungle'.",
+            s3: "Từ phối hợp chính xác với 'concrete' tạo nghĩa bóng là từ 'jungle'. Chọn B.",
+            s4: "Người Anh dùng cụm 'concrete jungle' chứ không gọi là 'concrete forest' (rừng tự nhiên)."
+        }
+    },
+    {
+        id: 63,
+        question: "The library is very______. I do not think people have cleaned it recently.",
+        options: [{k:"A", t:"bustling"}, {k:"B", t:"dense"}, {k:"C", t:"dusty"}, {k:"D", t:"itchy"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Thư viện rất bụi bặm. Tôi không nghĩ có ai đó đã lau dọn nó gần đây.",
+            s2: "Căn cứ hành động: 'not cleaned recently' (không được lau chùi, quét dọn thời gian dài).",
+            s3: "Hệ quả của việc không dọn dẹp vệ sinh là mọi bề mặt bám đầy bụi -> 'dusty'. Chọn C.",
+            s4: "Bustling (nhộn nhịp), dense (dày đặc mật độ), itchy (ngứa ngáy triệu chứng da) hoàn toàn lạc đề."
+        }
+    },
+    {
+        id: 64,
+        question: "The construction ______ next door has been noisy all week.",
+        options: [{k:"A", t:"metro"}, {k:"B", t:"tram"}, {k:"C", t:"underground"}, {k:"D", t:"site"}],
+        correct: "D",
+        explanation: {
+            s1: "Dịch: Công trường xây dựng bên cạnh nhà đã làm ồn suốt cả tuần nay.",
+            s2: "Cụm danh từ ghép chỉ địa điểm thi công công trình tòa nhà: 'construction site'.",
+            s3: "'site' đi kèm tạo thuật ngữ khu đất công trường đang xây dựng, gây ra tiếng ồn thi công máy móc. Chọn D.",
+            s4: "Các phương án khác chỉ tên phương tiện giao thông công cộng, không đi ghép với tính chất 'construction'."
+        }
+    },
+    {
+        id: 65,
+        question: "The theater in the ______ area hosts fantastic performances.",
+        options: [{k:"A", t:"downtown"}, {k:"B", t:"hygiene"}, {k:"C", t:"rural"}, {k:"D", t:"underground"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Nhà hát ở khu vực trung tâm thành phố tổ chức những buổi biểu diễn tuyệt vời.",
+            s2: "Nơi tập trung các công trình văn hóa nghệ thuật, rạp hát sầm uất quy mô lớn.",
+            s3: "'downtown' (khu trung tâm thương mại/phố thị trung tâm nơi sầm uất nhất) là vị trí địa lý logic. Chọn A.",
+            s4: "Rural (vùng nông thôn hẻo lánh) ít khi sở hữu nhà hát lớn tổ chức show liên tục. Hygiene là danh từ vệ sinh sạch sẽ."
+        }
+    },
+    {
+        id: 66,
+        question: "The ______ of having shops nearby makes life easier.",
+        options: [{k:"A", t:"inconvenient"}, {k:"B", t:"difficulty"}, {k:"C", t:"convenience"}, {k:"D", t:"unreliable"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Sự tiện lợi của việc có các cửa hàng gần nhà giúp cuộc sống trở nên dễ dàng hơn.",
+            s2: "Vị trí ngữ pháp: Đứng giữa mạo từ 'The' và giới từ 'of' bắt buộc phải điền một Danh từ (Noun). Hệ quả tốt: 'makes life easier'.",
+            s3: "Danh từ mang ý nghĩa tích cực phù hợp lợi ích là 'convenience' (sự tiện lợi). Chọn C.",
+            s4: "A và D là tính từ. B mang nghĩa tiêu cực (sự khó khăn) ngược dòng nghĩa mệnh đề kết quả."
+        }
+    },
+    {
+        id: 67,
+        question: "To stay healthy, I try to ______ processed foods.",
+        options: [{k:"A", t:"avoid"}, {k:"B", t:"transport"}, {k:"C", t:"widen"}, {k:"D", t:"complete"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Để giữ gìn sức khỏe, tôi cố gắng tránh xa các loại thực phẩm chế biến sẵn.",
+            s2: "Mục đích sức khỏe tốt lành mạnh đối với nhóm thực phẩm đóng hộp độc hại 'processed foods'.",
+            s3: "Động từ 'avoid' (né tránh, tránh ăn) là hành động bảo vệ sức khỏe chính yếu. Chọn A.",
+            s4: "Transport (vận chuyển đồ ăn), widen (mở rộng), complete (hoàn thành) không có nghĩa y tế phù hợp."
+        }
+    },
+    {
+        id: 68,
+        question: "The city council plans to ______ infrastructure improvements.",
+        options: [{k:"A", t:"hand down"}, {k:"B", t:"carry out"}, {k:"C", t:"get around"}, {k:"D", t:"look after"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Hội đồng thành phố có kế hoạch thực hiện các cải tiến về cơ sở hạ tầng.",
+            s2: "Cụm động từ đi với tân ngữ dự án, kế hoạch nâng cấp: 'carry out improvements' (thực thi các cải tiến công cộng).",
+            s3: "'carry out' thể hiện đúng hành động phê duyệt vận hành của hội đồng thành phố. Chọn B.",
+            s4: "Hand down (truyền lại báu vật), get around (đi vòng quanh), look after (chăm sóc em bé/thú cưng)."
+        }
+    },
+    {
+        id: 69,
+        question: "It's easy to ______ the city using public transportation.",
+        options: [{k:"A", t:"carry out"}, {k:"B", t:"find out"}, {k:"C", t:"get around"}, {k:"D", t:"come back"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Thật dễ dàng để đi lại quanh thành phố nhờ sử dụng các phương tiện giao thông công cộng.",
+            s2: "Mục đích công năng của hệ thống giao thông công cộng là phục vụ việc đi lại, di chuyển nội đô của người dân.",
+            s3: "'get around' (di chuyển đi lại khắp nơi trong thành phố) ăn khớp mục đích câu. Chọn C.",
+            s4: "Carry out (tiến hành), find out (tìm ra sự thật) hoàn toàn sai lệch ngữ nghĩa giao thông xe cộ."
+        }
+    },
+    {
+        id: 70,
+        question: "To save money, I try to ______ unnecessary expenses.",
+        options: [{k:"A", t:"come down with"}, {k:"B", t:"cut down on"}, {k:"C", t:"hang out with"}, {k:"D", t:"get on with"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Để tiết kiệm tiền, tôi cố gắng cắt giảm những chi phí không cần thiết.",
+            s2: "Hành động xử lý tài chính thông minh: 'save money' liên kết với hành vi tinh giản ví tiền chi tiêu.",
+            s3: "Cụm động từ 'cut down on' có nghĩa là giảm bớt chi dùng chi phí mua sắm vô bổ. Chọn B.",
+            s4: "Come down with (bị ốm sốt), hang out with (đi chơi tụ tập bè bạn), không dùng xử lý tiền nong."
+        }
+    },
+    {
+        id: 71,
+        question: "The city park feels like an oasis of ______ green space.",
+        options: [{k:"A", t:"noisy"}, {k:"B", t:"careful"}, {k:"C", t:"safe"}, {k:"D", t:"dangerous"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Công viên thành phố mang lại cảm giác giống như một ốc đảo không gian xanh an toàn.",
+            s2: "Hình ảnh so sánh đẹp: 'an oasis' (một ốc đảo bình yên, trong lành tách biệt với phố thị xô bồ).",
+            s3: "Tính từ mang sắc thái an lành thích hợp điền vào bổ trợ không gian xanh là 'safe' (an toàn, yên bình). Chọn C.",
+            s4: "Noisy (ồn ào) và dangerous (nguy hiểm) bóp nghẹt ý nghĩa tốt đẹp của từ ẩn dụ ốc đảo xanh."
+        }
+    },
+    {
+        id: 72,
+        question: "The cityscape is a mix of historic and ______ architecture.",
+        options: [{k:"A", t:"crowded"}, {k:"B", t:"modern"}, {k:"C", t:"boring"}, {k:"D", t:"noisy"}],
+        correct: "B",
+        explanation: {
+            s1: "Dịch: Cảnh quan thành phố là một sự pha trộn giữa kiến trúc cổ kính lịch sử và hiện đại.",
+            s2: "Liên từ kết hợp cân đối song hành 'and' kết nối hai thái cực thời gian kiến trúc đối lập nghệ thuật.",
+            s3: "Từ đối nghịch hoàn hảo để tạo nên sự pha trộn độc đáo với 'historic' (cổ kính, lịch sử) phải là 'modern' (hiện đại). Chọn B.",
+            s4: "Crowded (đông đúc), boring (tẻ nhạt) không mang đặc tính mô tả trường phái mỹ thuật kiến trúc công trình."
+        }
+    },
+    {
+        id: 73,
+        question: "The city streets are often ______ during rush hour.",
+        options: [{k:"A", t:"itchy"}, {k:"B", t:"open"}, {k:"C", t:"congested"}, {k:"D", t:"pricey"}],
+        correct: "C",
+        explanation: {
+            s1: "Dịch: Đường phố thành phố thường bị tắc nghẽn trong suốt khung giờ cao điểm.",
+            s2: "Trạng huống thời gian kẹt xe kinh điển: 'during rush hour' (trong giờ cao điểm xe cộ).",
+            s3: "Tính từ 'congested' (bị kẹt cứng, tắc nghẽn giao thông) mô tả thực trạng đường sá lúc này. Chọn C.",
+            s4: "Itchy (ngứa ngáy da), open (thông thoáng), pricey (đắt đỏ) không chỉ đặc tính mật độ lưu thông đường sá."
+        }
+    },
+    {
+        id: 74,
+        question: "My skin gets ______ when I'm stressed.",
+        options: [{k:"A", t:"itchy"}, {k:"B", t:"narrow"}, {k:"C", t:"perfect"}, {k:"D", t:"clear"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Da của tôi trở nên ngứa ngáy mỗi khi tôi bị căng thẳng, áp lực.",
+            s2: "Hiện tượng phản ứng sinh lý cơ thể trên bề mặt 'My skin' (làn da) do tâm lý stress tạo nên.",
+            s3: "Tính từ bệnh lý lâm sàng 'itchy' (bị ngứa ngáy, nổi mẩn) phản ánh đúng tác hại của stress lên làn da. Chọn A.",
+            s4: "Narrow (nhỏ hẹp), perfect (hoàn hảo) không mô tả đúng triệu chứng kích ứng da do căng thẳng."
+        }
+    },
+    {
+        id: 75,
+        question: "Make sure to cook chicken ______ to avoid food poisoning.",
+        options: [{k:"A", t:"properly"}, {k:"B", t:"shortly"}, {k:"C", t:"narrowly"}, {k:"D", t:"especially"}],
+        correct: "A",
+        explanation: {
+            s1: "Dịch: Hãy đảm bảo nấu chín thịt gà một cách kỹ lưỡng/đúng cách để tránh bị ngộ độc thực phẩm.",
+            s2: "Mục đích nấu nướng an toàn sinh học: 'avoid food poisoning' (tránh bị ngộ độc thực phẩm do vi khuẩn trong thịt sống).",
+            s3: "Trạng từ 'properly' (một cách đúng quy trình, chín kỹ, kỹ lưỡng) đảm bảo thịt gà không còn mầm bệnh độc hại. Chọn A.",
+            s4: "Shortly (sớm thôi), narrowly (suýt soát), especially (đặc biệt là) không mô tả phương thức nấu chín thực phẩm an toàn."
+        }
+    }
+];
+
+        const quizContainer = document.getElementById('quiz-wrapper');
+        let answerTracking = {};
+
+        function displayQuizItems() {
+            quizContainer.innerHTML = "";
+            questionsData.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.id = `card-${q.id}`;
+
+                card.innerHTML = `<div class="q-header"><strong>Câu ${idx + 1}:</strong> ${q.question}</div>`;
+
+                const btnGrid = document.createElement('div');
+                btnGrid.className = 'options-block';
+
+                q.options.forEach(o => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt-button';
+                    btn.innerHTML = `<span>${o.k}.</span> ${o.t}`;
+                    btn.onclick = () => verifySelectedAnswer(btn, q.id, o.k, q.correct);
+                    btnGrid.appendChild(btn);
+                });
+
+                card.appendChild(btnGrid);
+
+                const expBox = document.createElement('div');
+                expBox.className = 'exp-box';
+                expBox.id = `exp-${q.id}`;
+                expBox.innerHTML = `
+                    <h5>💡 Giải Thích Ngữ Pháp 4 Bước:</h5>
+                    <div class="exp-item"><span class="exp-label">Bước 1 (Dịch nghĩa):</span> ${q.explanation.s1}</div>
+                    <div class="exp-item"><span class="exp-label">Bước 2 (Cấu trúc):</span> ${q.explanation.s2}</div>
+                    <div class="exp-item"><span class="exp-label">Bước 3 (Vì sao đúng):</span> ${q.explanation.s3}</div>
+                    <div class="exp-item"><span class="exp-label">Bước 4 (Vì sao loại trừ):</span> ${q.explanation.s4}</div>
+                `;
+                card.appendChild(expBox);
+                quizContainer.appendChild(card);
+            });
+        }
+
+        function verifySelectedAnswer(selectedBtn, questionId, selectedKey, correctKey) {
+            const card = document.getElementById(`card-${questionId}`);
+            const siblingBtns = card.querySelectorAll('.opt-button');
+            
+            siblingBtns.forEach(b => b.disabled = true);
+
+            if (selectedKey === correctKey) {
+                selectedBtn.classList.add('correct');
+                emitBeep('right');
+                answerTracking[questionId] = true;
+            } else {
+                selectedBtn.classList.add('wrong');
+                siblingBtns.forEach(b => {
+                    if (b.innerHTML.includes(`<span>${correctKey}.</span>`)) {
+                        b.classList.add('correct');
+                    }
+                });
+                card.classList.add('shake');
+                emitBeep('wrong');
+                answerTracking[questionId] = false;
+            }
+
+            document.getElementById(`exp-${questionId}`).style.display = 'block';
+        }
+
+        function evaluateTotalQuiz() {
+            let correctCount = 0;
+            const total = questionsData.length;
+
+            questionsData.forEach(q => {
+                if (answerTracking[q.id] === true) correctCount++;
+            });
+
+            const ratio = (correctCount / total) * 100;
+            document.getElementById('score-text').innerText = `${correctCount}/${total}`;
+
+            let evaluation = "";
+            if (ratio < 50) {
+                evaluation = "Con cần ôn lại kỹ quy tắc chia tính từ ngắn/dài trong câu so sánh kép và học thuộc các cụm động từ cơ bản nhé!";
+            } else if (ratio >= 50 && ratio < 85) {
+                evaluation = "Khá tốt! Con đã nắm vững được đại đa số các cấu trúc, hãy đọc lại kỹ các câu làm sai để ghi nhớ sâu hơn!";
+            } else {
+                evaluation = "Thành tích quá xuất sắc! Tư duy xử lý cấu trúc kép và cụm giới từ của con cực kỳ chuẩn xác, cô khen!";
+            }
+
+            document.getElementById('score-comment').innerText = `Nhận xét từ cô Lê Hằng: "${evaluation}"`;
+            document.getElementById('score-modal').classList.add('show');
+        }
+
+        function resetQuizState() {
+            document.getElementById('score-modal').classList.remove('show');
+            answerTracking = {};
+            displayQuizItems();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        displayQuizItems();
+    </script>
+</body>
+</html>
